@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CareerBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Resume Analyzer</p>
+        <h1>CareerBot</h1>
+      </div>
+      <nav>
+        {% if require_login and user %}
+          <span>{{ user.name }}</span>
+          <a href="{{ url_for('logout') }}">Logout</a>
+        {% elif require_login %}
+          <a href="{{ url_for('login') }}">Login</a>
+        {% else %}
+          <span>Demo mode</span>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="panel analyzer">
+        <div class="section-heading">
+          <h2>Resume Check</h2>
+          <p>Upload a PDF or paste resume text, then get structured feedback.</p>
+        </div>
+
+        <form id="resume-form">
+          <label>
+            Resume PDF
+            <input type="file" name="resume_file" accept="application/pdf">
+          </label>
+          <label>
+            Resume Text
+            <textarea name="resume_text" rows="10" placeholder="Paste resume text here if you do not want to upload a PDF."></textarea>
+          </label>
+          <button type="submit">Analyze Resume</button>
+        </form>
+      </section>
+
+      <section class="panel results">
+        <div class="section-heading">
+          <h2>Analysis Result</h2>
+          <p id="status-text">Your score and suggestions will appear here.</p>
+        </div>
+
+        <div id="result" class="result-empty">
+          <p>No resume analyzed yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="chat-note">
+      <h2>Career Guidance Chatbot</h2>
+      <p>After you add your Watson Assistant integration values, the chat bubble appears on this page.</p>
+    </section>
+
+    <script>
+      window.CAREERBOT_WATSON = {{ watson_config | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
