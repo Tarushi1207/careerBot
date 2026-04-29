@@ -58,7 +58,11 @@
 
     <section class="chat-note">
       <h2>Career Guidance Chatbot</h2>
-      <p>After you add your Watson Assistant integration values, the chat bubble appears on this page.</p>
+      {% if watson_config.integration_id and watson_config.region and watson_config.service_instance_id %}
+        <p>Watson Assistant is configured. The chat bubble should appear at the bottom-right of the page.</p>
+      {% else %}
+        <p>Add your Watson Assistant integration values in the deployment environment to show the chat bubble.</p>
+      {% endif %}
     </section>
 
     <script>

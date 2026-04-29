@@ -54,8 +54,15 @@ form.addEventListener("submit", async (event) => {
 });
 
 function loadWatsonAssistant() {
-  const config = window.CAREERBOT_WATSON || {};
+  const rawConfig = window.CAREERBOT_WATSON || {};
+  const config = {
+    integration_id: (rawConfig.integration_id || "").trim(),
+    region: (rawConfig.region || "").trim(),
+    service_instance_id: (rawConfig.service_instance_id || "").trim(),
+  };
+
   if (!config.integration_id || !config.region || !config.service_instance_id) {
+    console.warn("Watson Assistant web chat is not configured.");
     return;
   }
 
